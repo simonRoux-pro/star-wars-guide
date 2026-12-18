@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide Star Wars</title>
+<meta name="description" content="Guide interactif des séries et films Star Wars : frise chronologique, notes critiques et suivi de visionnage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="band">
+  <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div>
+      <h1>Guide Star Wars</h1>
+      <p>Toutes les séries et tous les films, rangés dans l'ordre de l'histoire. Ouvre une fiche, coche ce que tu as vu, et reviens piocher le suivant.</p>
+    </div>
+    <div class="prog">
+      <span><b id="pcount">0</b> <span id="ptotal" style="color:var(--mute)"></span></span>
+      <div class="bar"><i id="pbar" style="width:0"></i></div>
+      <button class="pick" id="pick" type="button">Que regarder ce soir ?</button>
+    </div>
+  </div>
+</header>
+
+<section class="band tl">
+  <div class="wrap">
+    <h2>Frise de l'histoire</h2>
+    <p class="hint">De gauche à droite, du plus ancien au plus récent dans l'univers. Point plein : vu. Demi-point : en cours.</p>
+    <div class="eras scroll" id="eras"></div>
+  </div>
+</section>
+
+<div class="ctl band">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Chercher un titre, un personnage…" aria-label="Chercher">
+    <div class="seg" id="fFmt" role="group" aria-label="Format">
+      <button data-v="all" aria-pressed="true">Séries et films</button><button data-v="serie">Séries</button><button data-v="film">Films</button>
+    </div>
+    <div class="seg" id="fType" role="group" aria-label="Type">
+      <button data-v="all" aria-pressed="true">Tout</button><button data-v="live">Live</button><button data-v="anim">Animation</button>
+    </div>
+    <div class="seg" id="fStat" role="group" aria-label="Statut">
+      <button data-v="all" aria-pressed="true">Toutes</button><button data-v="todo">À voir</button><button data-v="doing">En cours</button><button data-v="done">Vus</button>
+    </div>
+    <div class="seg" id="fSort" role="group" aria-label="Tri">
+      <button data-v="chrono" aria-pressed="true">Chronologie</button><button data-v="rate">Note</button><button data-v="rel">Sortie</button>
+    </div>
+    <label class="chk"><input id="nc" type="checkbox"> Hors canon</label>
+  </div>
+</div>
+
+<main class="band">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Aucune série ne correspond. Change un filtre.</p>
+  </div>
+</main>
+
+<section class="band soon">
+  <div class="wrap">
+    <h2>À venir</h2>
+    <div class="sl">
+      <div><b>Ahsoka, saison 2</b><span>Annoncée pour 2027.</span></div>
+      <div><b>Maul : Shadow Lord, saison 2</b><span>Confirmée, pas encore de date.</span></div>
+      <div><b>Visions présente : The Ninth Jedi</b><span>Série anime hors canon, annoncée pour le 5 août 2026.</span></div>
+    </div>
+  </div>
+</section>
+<footer class="band">
+  <div class="wrap">
+    <p>Notes : score critique Rotten Tomatoes, par saison pour les séries (classements séries et films mis à jour le 19 mai 2026). Note IMDb indiquée quand elle est connue. Dates dans l'univers approximatives (av. BY / ap. BY = avant / après la bataille de Yavin).</p>
+    <p>Ton suivi est gardé dans ce navigateur uniquement. Sources : <a href="https://editorial.rottentomatoes.com/guide/star-wars-tv-ranked/">Rotten Tomatoes séries</a>, <a href="https://editorial.rottentomatoes.com/guide/star-wars-tomatometer-countdown/">Rotten Tomatoes films</a>, <a href="https://www.space.com/star-wars-tv-shows-ranked-worst-to-best">Space.com</a>.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

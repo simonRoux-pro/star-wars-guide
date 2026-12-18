@@ -1,0 +1,13 @@
+{
+  "name": "star-wars-guide",
+  "version": "1.0.0",
+  "description": "Guide interactif des séries et films Star Wars : frise chronologique, notes critiques et suivi de visionnage.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "author": "Simon Roux <pro.simon.roux@gmail.com>",
+  "license": "MIT"
+}
